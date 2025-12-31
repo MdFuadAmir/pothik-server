@@ -12,13 +12,17 @@ const port = process.env.PORT || 3000;
 //===================== middleware ====================//
 app.use(
   cors({
-    origin: ["http://localhost:5173"],
+    origin: [
+      "http://localhost:5173","https://pothik-c0c3a.web.app","https://pothik-server.vercel.app/",
+    ],
     credentials: true,
   })
 );
 app.use(express.json());
 //===================== firebase admin setup ====================//
-const decodedKey = Buffer.from(process.env.FB_SERVICE_KEY,"base64").toString('utf8'); 
+const decodedKey = Buffer.from(process.env.FB_SERVICE_KEY, "base64").toString(
+  "utf8"
+);
 const serviceAccount = JSON.parse(decodedKey);
 admin.initializeApp({
   credential: admin.credential.cert(serviceAccount),
